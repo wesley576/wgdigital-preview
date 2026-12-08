@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Warmere accentkleur WGDigital">
+<meta property="og:description" content="Zes kleuropties voor het logo, de website en de e-mailhandtekening van WGDigital.">
+<title>Warmere accentkleur WGDigital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9E8E4; color: #16181D; font-family: 'Inter Tight', system-ui, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; font-weight: 900; letter-spacing: -0.03em; }
+  .intro { color: #5B6273; margin: 0 0 18px; line-height: 1.55; max-width: 720px; }
+  .toggle { display: inline-flex; background: #fff; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 24px; }
+  .toggle button { font: 600 14px 'Inter Tight', system-ui, sans-serif; border: 0; background: transparent; padding: 9px 16px; border-radius: 999px; cursor: pointer; color: #5B6273; }
+  .toggle button.on { background: #16181D; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 18px; }
+
+  .opt { --acc: #3D5AFE; --acc-soft: #E6EAFF; --acc-light: #8FA2FF; background: var(--bg); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px #0000000d; color: var(--ink); }
+  .opt .top { padding: 26px 24px 22px; }
+  .opt .name { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .opt .name b { font-size: 15px; }
+  .opt .name code { font-size: 12px; color: var(--muted); background: var(--card); padding: 3px 8px; border-radius: 6px; }
+  .logo { font-size: 40px; line-height: 1; white-space: nowrap; letter-spacing: -1.6px; margin-bottom: 22px; }
+  .logo .w { font-weight: 900; }
+  .logo .d { font-weight: 400; }
+  .logo i { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--acc); margin-left: .05em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+  .opt h2 { font-size: 26px; line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; margin: 10px 0 16px; }
+  .opt h2 em { font-style: normal; color: var(--acc); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font: 600 14px 'Inter Tight', system-ui, sans-serif; background: var(--acc); color: #fff; border-radius: 999px; padding: 11px 18px; box-shadow: 0 10px 22px -12px var(--acc); }
+  .chip { font-size: 12px; font-weight: 600; background: var(--acc-soft); color: var(--acc); padding: 7px 11px; border-radius: 999px; }
+  .dark { background: var(--ink); color: #fff; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .dark .logo { font-size: 26px; margin: 0; letter-spacing: -1px; }
+  .dark .q { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .dark .q em { font-style: normal; color: var(--acc-light); }
+  .sig { background: #fff; color: #0A0F1F; margin: 0 16px 16px; border-radius: 12px; padding: 14px 16px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; }
+  .sig b { font-size: 13px; }
+  .sig .r { color: #5B6273; }
+  .sig .l { color: var(--acc); font-weight: bold; }
+  .sig .line { margin-top: 8px; border-bottom: 2px solid var(--acc); width: 120px; }
+  .sig .logo { font-size: 18px; margin: 8px 0 0; letter-spacing: -0.7px; color: #0A0F1F; }
+  .note { margin-top: 28px; background: #fff; border-radius: 16px; padding: 18px 20px; color: #5B6273; font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Warmere accentkleur</h1>
+  <p class="intro">Zes alternatieven voor het elektrisch blauw, elk getoond in het logo, een kop met knop, een donkere sectie en je e-mailhandtekening. Met de knop hieronder wissel je ook de basis: de huidige koele tinten, of een warmere bijna-zwart met gebroken wit.</p>
+  <div class="toggle" role="group" aria-label="Basis">
+    <button class="on" data-base="cool">Basis: huidig (koel)</button>
+    <button data-base="warm">Basis: warm</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Ter vergelijking staat het huidige blauw als laatste. Alle kleuren zijn zo gekozen dat witte tekst op een knop goed leesbaar blijft.</p>
+</div>
+<script>
+const OPTIONS = [
+  { name: 'Bosgroen',   acc: '#1F6F50', soft: '#E3F0EA', light: '#7FCBA8', desc: 'Rustig, betrouwbaar, groei' },
+  { name: 'Petrol',     acc: '#0F6670', soft: '#E0F0F1', light: '#6FC7CF', desc: 'Zakelijk, net niet blauw' },
+  { name: 'Terracotta', acc: '#B04A2A', soft: '#F6E6DF', light: '#F0A07F', desc: 'Warm, aards, eigen' },
+  { name: 'Bordeaux',   acc: '#8C2A45', soft: '#F4E3E8', light: '#E58FA7', desc: 'Premium, stijlvol' },
+  { name: 'Oker',       acc: '#99691A', soft: '#F5EDDC', light: '#E6BE6E', desc: 'Warm, ambachtelijk' },
+  { name: 'Pruim',      acc: '#6B3A72', soft: '#EFE5F1', light: '#C79ACF', desc: 'Eigenwijs, creatief' },
+  { name: 'Huidig blauw', acc: '#3D5AFE', soft: '#E6EAFF', light: '#8FA2FF', desc: 'Ter vergelijking' },
+];
+const BASES = {
+  cool: { ink: '#0A0F1F', bg: '#F5F6FA', card: '#FFFFFF', muted: '#5B6273' },
+  warm: { ink: '#1A1714', bg: '#F6F4EF', card: '#FFFFFF', muted: '#6B655D' },
+};
+const logo = '<span class="w">WG</span><span class="d">Digital</span><i></i>';
+function render(baseKey) {
+  const b = BASES[baseKey];
+  document.getElementById('grid').innerHTML = OPTIONS.map((o, i) => `
+    <section class="opt" style="--acc:${o.acc};--acc-soft:${o.soft};--acc-light:${o.light};--ink:${b.ink};--bg:${b.bg};--card:${b.card};--muted:${b.muted}">
+      <div class="top">
+        <div class="name"><b>${i + 1}. ${o.name} <span style="font-weight:500;color:var(--muted)">· ${o.desc}</span></b><code>${o.acc}</code></div>
+        <div class="logo">${logo}</div>
+        <span class="eyebrow">Online advertising &amp; strategie</span>
+        <h2>Meer rendement uit je <em>advertentiebudget.</em></h2>
+        <div class="row"><span class="btn">Plan een kennismaking →</span><span class="chip">Kerndienst</span></div>
+      </div>
+      <div class="dark"><div class="logo" style="color:#fff">${logo}</div><div class="q">Jouw bedrijf, als <em>mijn eigen bedrijf.</em></div></div>
+      <div class="sig" style="margin-top:16px">
+        <b>Wesley Geurtsen</b><br><span class="r">Online marketing strateeg &amp; PPC-specialist</span><br>
+        <span class="l">T</span>&nbsp; 06 xx xx xx xx<br><span class="l">E</span>&nbsp; wesley@wgdigital.nl<br><span class="l">LinkedIn</span>
+        <div class="logo">${logo}</div><div class="line"></div>
+      </div>
+    </section>`).join('');
+}
+document.querySelectorAll('.toggle button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.toggle button').forEach(x => x.classList.toggle('on', x === btn));
+  render(btn.dataset.base);
+}));
+render('cool');
+</script>
+</body>
+</html>
